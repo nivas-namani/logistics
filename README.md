@@ -80,3 +80,233 @@ Not loaded by the page, kept for reference: `src/engine/`, `src/journey/scene.js
 - The hero label's route (Tiruppur → Dubai) and waybill number are illustrative.
 - The logo is a placeholder mark until the real one is supplied.
 - **About page:** it describes the service model only. Company facts (founding year, offices, team, certifications) should be added once Amicis supplies them; none are invented.
+
+## Prompt history
+
+Every prompt sent to Claude Code while building this site, in order and word for word. Answers given to Claude's questions are noted where they shaped the work.
+
+**1.** `/ui-ux-pro-max`
+
+**2.**
+```text
+Use the ui-ux-pro-max skill.
+
+Act as a senior UI/UX architect with 15 years of experience designing premium enterprise websites.
+
+First, analyze the existing project, business requirements and target audience.
+
+The website is for Amics, an international logistics company providing pickup, warehousing, transportation, shipping and delivery services.
+
+Create a comprehensive design strategy covering:
+
+- Business objectives and target audience.
+- Customer journey and information architecture.
+- Website sections and navigation.
+- Brand identity and color palette.
+- Typography and visual hierarchy.
+- Spacing, grid and layout system.
+- Reusable UI components.
+- Desktop, tablet and mobile experience.
+- Accessibility requirements.
+- Conversion-focused calls to action.
+- Common design mistakes to avoid.
+
+Save the approved design direction in DESIGN.md.
+
+Do not implement any code yet. Present the design strategy first.
+```
+
+**3.**
+```text
+brand name is Amicis only
+i want different colour not the orange one
+i want my character more humanly
+if u want design more realistic u can go for it
+scroll should be smooth and neat
+```
+Answers to Claude's questions: colour **Harbour Teal**; people and scenes **Realistic 3D**; scrolling **Free smooth scroll**.
+
+**4.**
+```text
+Use the frontend-design skill and follow the design system defined in DESIGN.md.
+
+Act as an award-winning frontend developer.
+
+Build a premium, production-quality logistics website for Amics.
+
+The website should communicate the complete journey of a parcel:
+
+Customer requirement → Order placement → Parcel pickup → Truck transportation → Warehouse → International shipping → Destination → Final delivery.
+
+Implement:
+
+- Premium navigation bar.
+- Impactful hero section.
+- Visual logistics journey.
+- Services section.
+- Transportation modes.
+- Why choose Amics section.
+- Global logistics capabilities.
+- Contact and quotation sections.
+- Professional footer.
+
+Use distinctive layouts, strong typography, meaningful imagery and consistent spacing.
+
+Avoid generic AI-generated designs, unnecessary gradients, excessive cards, repetitive layouts and unnecessary rounded containers.
+
+Preserve existing functionality and technology stack. Build reusable components and ensure complete responsiveness.
+
+Focus on visual quality and functionality first. Leave complex animations for the next phase.
+
+Run the application and resolve all build errors.
+```
+
+**5.** `run the application`
+
+**6.** `right now there is no aimation right ?`
+
+**7.**
+```text
+Use the emil-design-eng skill.
+
+Act as a senior design engineer reviewing a premium enterprise website before presenting it to a client.
+
+Analyze the entire existing website and improve its visual craftsmanship.
+
+Focus on:
+
+- Typography consistency.
+- Alignment and spacing.
+- Visual hierarchy.
+- Button interaction states.
+- Hover, focus and active states.
+- Navigation interactions.
+- Component proportions.
+- Borders, shadows and depth.
+- Micro-interactions.
+- Mobile interactions.
+- Small details that make the website feel premium.
+
+Inspect every section and identify anything that looks generic, inconsistent, unfinished or unnecessarily complicated.
+
+Preserve the established design system and business requirements.
+
+Do not redesign the entire website unnecessarily. Improve the existing implementation through targeted refinements.
+
+Explain the major improvements and verify that existing functionality remains intact.
+```
+
+**8.**
+```text
+Use the animate skill together with emil-design-eng.
+
+Create a premium cinematic scrolling experience for the Amics logistics website.
+
+The story revolves around a single parcel travelling from a supplier to an international customer.
+
+Design a connected visual journey showing:
+
+1. A customer placing a logistics request.
+2. Amics collecting the parcel.
+3. Loading the parcel into a truck.
+4. Transportation to a warehouse.
+5. Warehouse processing.
+6. Loading onto a cargo ship or airplane.
+7. International transportation.
+8. Final delivery to the customer.
+
+Make the transitions between stages feel connected and purposeful.
+
+Implement appropriate:
+
+- Scroll-driven storytelling.
+- Section entrance animations.
+- Parcel movement.
+- Route line animations.
+- Subtle parallax effects.
+- Button micro-interactions.
+- Natural easing and transitions.
+
+Evaluate whether GSAP, Motion, Three.js or CSS animations are most appropriate before adding dependencies.
+
+Use Three.js only when it provides meaningful visual value without compromising loading speed.
+
+Avoid excessive animations, scroll hijacking and distracting effects.
+
+Support mobile devices and prefers-reduced-motion. Provide lightweight fallbacks where necessary.
+
+Test the experience for smoothness and performance.
+```
+
+**9.**
+```text
+https://www.instagram.com/reel/DgM0QnGTvBb/?cnvx=MWJxbHZhYTdmdGxoaw==
+i want animations like this for my website but u havent used any animtaion in the application
+```
+Answers to Claude's questions: closest style **Pinned hero object**; browser **Edge**.
+
+**10.**
+```text
+i added a video in the floder check that
+i want animations like this for my website but u havent used any animtaion in the application
+```
+
+**11.** `i dont exactly that kind of animation take that as reference and implement much more clear implementation and representation of the website`
+
+**12.**
+```text
+as senior developer with 15 year of experience recitfiy all the problems
+i have seen some bugs in the application like
+1) scroll is not smooth and clean work on that scroll should be smooth i just look like a engineer work
+2)there is at the bottom showing the different stage it is bad use /ui-ux-pro-max what is the best option for that i might horziontal with more design will work
+3)after delivered page scroll pages are overlapping
+4) i think all the content in one page so what of information needs to shift through about us like separate page
+5) use animate emil desgin to more beautiful animation which impress the client
+```
+
+**13.**
+```text
+there are some small changes are need to done
+1) scroll to follow change to the vertical and redesign using the required skills for that
+2) scroll should need to be improve compare to last time this one is good but still there is more for improvement
+3) check once using the motion animations for that add one for more page try it in that if not works we will remove that page that effort the main pages and theme
+4) truck ship crane should be more clean animation try to use different colour for them like in the movie car there is big red truck take that refernce
+5)improve the warehouse design and in ypur request there is mobile in that also it used the company logo like minute detailing for website
+
+feel free to use all skills that are available to complete it
+```
+
+**14.**
+```text
+1) ship and container needs to be imporvement
+2) it scrolls are still same as before check on that
+3)in guide.html there is no animation idk why it is like that
+```
+
+**15.** `in the edge browser it not showing any animations`
+
+Answer to Claude's question: the site was opened from **a file path**.
+
+**16.** `claude doctor`
+
+**17.** `/doctor`
+
+**18.**
+```text
+improve scroll effect little bit slower which makes the animation which the user they like feel the tracking of the package
+make the perfect truck and container in both ship as well as crane the animation looks like it replica of the original ones
+in export page there is a crane make the container and above it there comes little image it shows package is inside that like message logo in that packages will be displayed and on pacakge with amicis logo
+```
+
+**19.** `run the code`
+
+**20.** `push this code into github`
+
+Answer to Claude's question: **I'll paste a repo URL**.
+
+**21.**
+```text
+https://github.com/nivas-namani/logistics
+
+before that in the readme.md also add the all prompts that i have send you also be there in that readme.md file
+```
