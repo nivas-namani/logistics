@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Story scenes (inline SVG from tools/scenes.mjs).
+   Motion runs only on the page that is on screen (.card.is-active, set by
+   src/journey/story.js) and never with reduced motion. Only transform and
+   opacity move. "Arriving" moments (van, ticks, badge) play once when their
+   page arrives; "alive" loops (wheels, road, waves) keep running while it stays.
+   ========================================================================== */
+
+.card__art .scene-svg { display: block; width: 100%; height: 100%; }
+.scene-svg .spin, .scene-svg .badge-pop, .scene-svg .tick, .scene-svg .app-btn,
+.scene-svg .ship-rock, .scene-svg .pin-pulse { transform-box: fill-box; transform-origin: center; }
+.scene-svg .ship-rock { transform-origin: 50% 85%; }
+.scene-svg .radar, .scene-svg .bow-wave, .scene-svg .smoke circle { transform-box: fill-box; transform-origin: center; }
+.scene-svg .bow-wave { transform-origin: 0% 50%; }
+.scene-svg .hoist-cables, .scene-svg .bubble-pop { transform-box: fill-box; }
+.scene-svg .hoist-cables { transform-origin: 50% 0; }
+.scene-svg .bubble-pop { transform-origin: 50% 100%; }
+
+/* text drawn inside the scenes (uses the site's own fonts) */
+.svg-status    { font: 600 7px var(--font-body); fill: var(--ink); }
+.svg-app-brand { font: 900 11.5px var(--font-display); letter-spacing: .06em; }
+.svg-app-sub   { font: 500 4.2px var(--font-body); letter-spacing: .22em; }
+.svg-app-title { font: 600 9.5px var(--font-body); fill: var(--ink); }
+.svg-app-meta  { font: 400 5.8px var(--font-body); fill: var(--slate); }
+.svg-app-key   { font: 500 5.4px var(--font-body); fill: var(--slate); }
+.svg-app-val   { font: 600 7px var(--font-body); fill: var(--ink); }
+.svg-app-btn   { font: 600 7.5px var(--font-body); }
+.svg-note-title { font: 700 6.6px var(--font-body); fill: var(--ink); }
+.svg-note-text  { font: 500 6px var(--font-body); fill: var(--slate); }
+.svg-brand     { font: 900 12px var(--font-display); letter-spacing: .08em; }
+.svg-brand-lg  { font: 900 26px var(--font-display); letter-spacing: .12em; }
+.svg-sign      { font: 600 7.5px var(--font-body); letter-spacing: .06em; }
+.svg-hull      { font: 900 9px var(--font-display); letter-spacing: .14em; }
+.svg-code      { font: 600 6px var(--font-mono); letter-spacing: .04em; }
+.svg-rail      { font: 900 5.5px var(--font-display); letter-spacing: .2em; }
+
+@keyframes s-spin   { to { transform: rotate(360deg); } }
+@keyframes s-road   { to { transform: translateX(-75px); } }
+@keyframes s-loop   { to { transform: translateX(-600px); } }
+@keyframes s-bob    { 50% { transform: translateY(-1.2px); } }
+@keyframes s-rock   { 0% { transform: rotate(-.7deg) translateY(0); } 100% { transform: rotate(.7deg) translateY(1.6px); } }
+@keyframes s-drift  { to { transform: translateX(22px); } }
+@keyframes s-fly    { from { transform: translateX(-200px) translateY(14px); } to { transform: translateX(720px) translateY(-18px); } }
+@keyframes s-flow   { to { stroke-dashoffset: -20; } }
+@keyframes s-blink  { 50% { opacity: .2; } }
+@keyframes s-glow   { 50% { opacity: .55; } }
+@keyframes s-sweep  { from { transform: translateX(-42px); } to { transform: translateX(42px); } }
+@keyframes s-aisle  { from { transform: translateX(0); } to { transform: translateX(-64px); } }
+@keyframes s-gull   { 50% { transform: translate(-26px, -8px); } }
+@keyframes s-pop    { from { opacity: 0; transform: scale(.5); } to { opacity: 1; transform: scale(1); } }
+@keyframes s-press  { 40% { transform: scale(.94); } }
+@keyframes s-toast  { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes s-arrive { from { transform: translateX(-360px); } to { transform: none; } }
+@keyframes s-radar  { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(-1); } }
+@keyframes s-smoke  { from { opacity: 0; transform: translate(0, 6px) scale(.6); } 30% { opacity: 1; } to { opacity: 0; transform: translate(10px, -18px) scale(1.4); } }
+@keyframes s-foam   { 50% { transform: scaleX(1.25); opacity: .55; } }
+@keyframes s-wake   { to { transform: translateX(-70px); opacity: 0; } }
+/* the crane inches the box down and back up; the cables stretch by the same amount (156 → 168) */
+@keyframes s-hoist  { to { transform: translateY(12px); } }
+@keyframes s-cable  { to { transform: scaleY(1.077); } }
+@keyframes s-bubble { from { opacity: 0; transform: translateY(10px) scale(.82); } to { opacity: 1; transform: none; } }
+@keyframes s-badge  { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: scale(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- things that appear when their page arrives (hidden until then) ---- */
+  .js .card:not(.is-active) .tick,
+  .js .card:not(.is-active) .app-toast,
+  .js .card:not(.is-active) .badge-pop,
+  .js .card:not(.is-active) .bubble-pop { opacity: 0; }
+  .js .card:not(.is-active) .van-arrive { transform: translateX(-360px); }
+
+  .card.is-active .tick { animation: s-pop 420ms var(--ease-out) both; }
+  .card.is-active .tick-1 { animation-delay: 250ms; }
+  .card.is-active .tick-2 { animation-delay: 480ms; }
+  .card.is-active .tick-3 { animation-delay: 710ms; }
+  .card.is-active .tick-4 { animation-delay: 940ms; }
+  .card.is-active .app-btn { animation: s-press 360ms var(--ease-out) 1350ms both; }
+  .card.is-active .app-toast { animation: s-toast 600ms var(--ease-out) 1750ms both; }
+
+  /* the van pulls up: decelerates into place, wheels turning only while it moves */
+  .card.is-active .van-arrive { animation: s-arrive 1600ms cubic-bezier(.16, 1, .3, 1) 150ms both; }
+  .card.is-active .van-arrive .spin { animation: s-spin 520ms linear 150ms 3; }
+
+  /* delivered: the tick lands with a small overshoot (a once-only moment of delight) */
+  .card.is-active .badge-pop { animation: s-badge 560ms cubic-bezier(.34, 1.56, .64, 1) 450ms both; }
+
+  /* export: the bubble showing what's inside rises from the container as the parcel flies in */
+  .card.is-active .bubble-pop { animation: s-bubble 520ms cubic-bezier(.34, 1.4, .64, 1) 60ms both; }
+
+  /* ---- things that stay alive while their page is on screen ---- */
+  .card.is-active .hoist { animation: s-hoist 4.2s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
+  .card.is-active .hoist-cables { animation: s-cable 4.2s cubic-bezier(.65, 0, .35, 1) infinite alternate; }
+  .card.is-active .route-flow { animation: s-flow 1.4s linear infinite; }
+  .card.is-active .pin-pulse { animation: s-glow 1.8s ease-in-out infinite; }
+  .card.is-active .drift { animation: s-drift 14s ease-in-out infinite alternate; }
+  .card.is-active .drift--slow { animation-duration: 22s; }
+  .card.is-active .blink { animation: s-blink 1.3s ease-in-out infinite; }
+  .card.is-active .porch-light { animation: s-glow 2.6s ease-in-out infinite; }
+
+  /* the red truck on the road: it holds still on screen while the world runs past
+     (road fastest, hills slower, clouds slowest), wheels turning, a faint engine bob */
+  .card.is-active .truck-ride .spin { animation: s-spin 600ms linear infinite; }
+  .card.is-active .truck-ride { animation: s-bob 700ms ease-in-out infinite; }
+  .card.is-active .road-run { animation: s-road 380ms linear infinite; }
+  .card.is-active .scroll-near { animation: s-loop 7s linear infinite; }
+  .card.is-active .scroll-mid { animation: s-loop 18s linear infinite; }
+  .card.is-active .scroll-far { animation: s-loop 46s linear infinite; }
+
+  /* warehouse: rollers turn, the scanner beam sweeps, the forklift works the aisle */
+  .card.is-active [data-scene="5"] .spin { animation: s-spin 900ms linear infinite; }
+  .card.is-active .scan-beam { animation: s-sweep 1.6s ease-in-out infinite alternate; }
+  .card.is-active .scan-ok { animation: s-blink 1.6s ease-in-out infinite; }
+  .card.is-active .forklift-idle { animation: s-aisle 4.8s ease-in-out infinite alternate; }
+
+  /* port and sea */
+  .card.is-active .wave-run { animation: s-loop 16s linear infinite; }
+  .card.is-active .wave-run--fast { animation-duration: 10s; }
+  .card.is-active .ship-rock { animation: s-rock 3.6s ease-in-out infinite alternate; }
+  .card.is-active .plane-fly { animation: s-fly 16s linear infinite; }
+  .card.is-active .gull { animation: s-gull 5s ease-in-out infinite; }
+  .card.is-active .radar { animation: s-radar 2.4s linear infinite; }
+  .card.is-active .smoke circle { animation: s-smoke 3.2s ease-out infinite; }
+  .card.is-active .smoke circle:nth-child(2) { animation-delay: 1.05s; }
+  .card.is-active .smoke circle:nth-child(3) { animation-delay: 2.1s; }
+  .card.is-active .bow-wave { animation: s-foam 1.8s ease-in-out infinite; }
+  .card.is-active .wake { animation: s-wake 2.2s linear infinite; }
+}

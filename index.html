@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amicis Logistics: from your supplier to your door</title>
+<meta name="description" content="Amicis Logistics collects your goods from the supplier, stores and packs them, ships them by sea, air or road and delivers them to the door, with one team coordinating every leg.">
+<meta name="theme-color" content="#0E1B26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1B26'/%3E%3Cpath d='M9 22l7-13 7 13' fill='none' stroke='%23F4F7F6' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='22' r='2.6' fill='%235EEAD4'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="./src/styles/index.css">
+</head>
+<body data-page="home">
+<!-- @include icons.html -->
+<!-- @include header.html -->
+
+<main id="main">
+<!-- ============================================================ THE STORY
+     An intro page and eight stage pages, pinned to the screen. Each page slides up over
+     the last; one parcel stays on screen and flies to its place in each scene.
+     Plain stacked sections without JavaScript. Driven by src/journey/story.js (smooth scrolling: src/ui/smooth.js). -->
+<section class="story" id="top" aria-label="One parcel's journey with Amicis, in eight steps">
+  <div class="story__stage" id="stage">
+    <article class="card card--intro" data-card="0" aria-labelledby="hero-title">
+      <div class="card__text">
+        <h1 class="card__title card__title--hero" id="hero-title">From your supplier to your door.</h1>
+        <p class="card__lead">Amicis collects your goods, stores and packs them, ships them by sea, air or road, and delivers them to the door. Scroll to follow one parcel all the way.</p>
+        <div class="card__actions"><a class="btn btn--primary btn--lg" href="./contact.html#quote">Get a shipping quote</a><a class="btn btn--secondary btn--lg" href="#stop-1" data-go="1">Follow a parcel</a></div>
+        <p class="scroll-cue" aria-hidden="true"><span class="scroll-cue__track"><i></i></span>Scroll to follow the parcel</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-0.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card" data-card="1" aria-labelledby="st-1">
+      <div class="card__text">
+        <p class="card__step"><span>01</span> of 08</p>
+        <h2 class="card__title" id="st-1">Your request</h2>
+        <p class="card__lead">Tell us what needs to move: what it is, roughly how much, where it starts and where it has to arrive. We reply with options and prices, then confirm the booking and the pickup date.</p>
+        <p class="card__get"><strong>You get</strong> a booking confirmation and one named contact.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-1.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card" data-card="2" aria-labelledby="st-2">
+      <div class="card__text">
+        <p class="card__step"><span>02</span> of 08</p>
+        <h2 class="card__title" id="st-2">Collection</h2>
+        <p class="card__lead">Our courier arrives at your supplier's premises, checks the count against the booking and records the handover before anything leaves the gate.</p>
+        <p class="card__get"><strong>You get</strong> confirmation that the goods are collected, with the count.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-2.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card" data-card="3" aria-labelledby="st-3">
+      <div class="card__text">
+        <p class="card__step"><span>03</span> of 08</p>
+        <h2 class="card__title" id="st-3">Loaded for the road</h2>
+        <p class="card__lead">The pallet is wheeled into an Amicis truck and secured, and the load is checked against the paperwork before the doors close.</p>
+        <p class="card__get"><strong>You get</strong> word that your goods are on their way.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-3.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card" data-card="4" aria-labelledby="st-4">
+      <div class="card__text">
+        <p class="card__step"><span>04</span> of 08</p>
+        <h2 class="card__title" id="st-4">To the warehouse</h2>
+        <p class="card__lead">The truck carries the goods by road to the Amicis warehouse: the same load and the same seal from the gate to the dock.</p>
+        <p class="card__get"><strong>You get</strong> an update when the truck reaches the warehouse.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-4.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card card--dark" data-card="5" aria-labelledby="st-5">
+      <div class="card__text">
+        <p class="card__step"><span>05</span> of 08</p>
+        <h2 class="card__title" id="st-5">Warehouse processing</h2>
+        <p class="card__lead">The cargo is checked, stored and packed, sealed under the Amicis cover, then scanned and labelled for the international leg.</p>
+        <p class="card__get"><strong>You get</strong> goods packed, labelled and ready for export.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-5.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card" data-card="6" aria-labelledby="st-6">
+      <div class="card__text">
+        <p class="card__step"><span>06</span> of 08</p>
+        <h2 class="card__title" id="st-6">Loaded for export</h2>
+        <p class="card__lead">At the port the container is lifted aboard the vessel, or the cartons are loaded onto an aircraft, with the export documents already filed.</p>
+        <p class="card__get"><strong>You get</strong> confirmation of departure.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-6.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card card--dark" data-card="7" aria-labelledby="st-7">
+      <div class="card__text">
+        <p class="card__step"><span>07</span> of 08</p>
+        <h2 class="card__title" id="st-7">Across borders</h2>
+        <p class="card__lead">By sea or by air, we coordinate the international leg, meet the cargo at the destination port or airport and work through the import paperwork with you.</p>
+        <p class="card__get"><strong>You get</strong> arrival updates and notice the moment the goods are released.</p>
+      </div>
+      <figure class="card__art"><!-- @include scene-7.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+    <article class="card" data-card="8" aria-labelledby="st-8">
+      <div class="card__text">
+        <p class="card__step"><span>08</span> of 08</p>
+        <h2 class="card__title" id="st-8">Delivered</h2>
+        <p class="card__lead">The last leg ends at the recipient's door, with a signed handover. Your shipment, our responsibility, until that signature.</p>
+        <p class="card__get"><strong>You get</strong> proof of delivery.</p>
+        <div class="card__actions"><a class="btn btn--primary btn--lg" href="./contact.html#quote">Get a shipping quote</a></div>
+      </div>
+      <figure class="card__art"><!-- @include scene-8.html --></figure>
+      <div class="card__shade" aria-hidden="true"></div>
+    </article>
+
+    <div class="parcel-shadow" id="parcelShadow" aria-hidden="true"></div>
+    <div class="parcel" id="parcel" aria-hidden="true"><svg class="parcel__svg" viewBox="0 0 120 100" aria-hidden="true"><rect x="10" y="30" width="70" height="65" fill="#C69660"/><polygon points="10,30 40,15 110,15 80,30" fill="#D9B07C"/><polygon points="80,30 110,15 110,80 80,95" fill="#A47643"/><polygon points="40,30 70,15 80,15 50,30" fill="#0F766E"/><rect x="40" y="30" width="10" height="16" fill="#0F766E"/><rect x="56" y="37" width="18" height="12" rx="1" fill="#FFFFFF"/><rect x="58.5" y="40" width="10" height="1.6" fill="#9AA7AE"/><rect x="58.5" y="43.5" width="13" height="1.6" fill="#0E1B26"/><g class="parcel__sleeve"><rect x="10" y="60" width="70" height="20" fill="#0E1B26"/><polygon points="80,60 110,45 110,65 80,80" fill="#16293A"/><rect x="10" y="78" width="70" height="2" fill="#0F766E"/><polygon points="80,78 110,63 110,65 80,80" fill="#0F766E"/><path d="M17 75 L22.5 65 L28 75" fill="none" stroke="#F4F7F6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="28" cy="75" r="1.7" fill="#5EEAD4"/><rect x="33" y="67.5" width="26" height="3" rx="1.5" fill="#F4F7F6"/><rect x="33" y="72.5" width="16" height="2" rx="1" fill="#A9B6BE"/></g></svg></div>
+
+    <nav class="rail" aria-label="Journey steps">
+      <span class="rail__line" aria-hidden="true"><i id="railFill"></i></span>
+      <span class="rail__parcel" id="railParcel" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M3 7l7-4 7 4v8l-7 4-7-4z" fill="#C69660"/><path d="M3 7l7 4 7-4-7-4z" fill="#D9B07C"/><path d="M10 11v8l7-4V7z" fill="#A47643"/><path d="M5.6 5.5l7 4 1.8-1-7-4z" fill="#0F766E"/></svg></span>
+      <ol class="rail__stops"><li><a href="#stop-1" data-go="1" aria-label="Step 1 of 8: Your request"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"/></svg></span><span class="rail__name">Request</span></a></li><li><a href="#stop-2" data-go="2" aria-label="Step 2 of 8: Collection"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></span><span class="rail__name">Collection</span></a></li><li><a href="#stop-3" data-go="3" aria-label="Step 3 of 8: Loaded for the road"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-dolly"/></svg></span><span class="rail__name">Loading</span></a></li><li><a href="#stop-4" data-go="4" aria-label="Step 4 of 8: To the warehouse"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span><span class="rail__name">Road</span></a></li><li><a href="#stop-5" data-go="5" aria-label="Step 5 of 8: Warehouse processing"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-warehouse"/></svg></span><span class="rail__name">Warehouse</span></a></li><li><a href="#stop-6" data-go="6" aria-label="Step 6 of 8: Loaded for export"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-container"/></svg></span><span class="rail__name">Export</span></a></li><li><a href="#stop-7" data-go="7" aria-label="Step 7 of 8: Across borders"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-ship"/></svg></span><span class="rail__name">Transit</span></a></li><li><a href="#stop-8" data-go="8" aria-label="Step 8 of 8: Delivered"><span class="rail__dot"><svg class="icon" aria-hidden="true"><use href="#i-door-check"/></svg></span><span class="rail__name">Delivered</span></a></li></ol>
+      <p class="rail__count" aria-hidden="true"><b id="railNum">00</b><span>/08</span></p>
+    </nav>
+  </div>
+  <div class="story__markers" aria-hidden="true"><div class="story__marker" id="intro"></div><div class="story__marker" id="stop-1"></div><div class="story__marker" id="stop-2"></div><div class="story__marker" id="stop-3"></div><div class="story__marker" id="stop-4"></div><div class="story__marker" id="stop-5"></div><div class="story__marker" id="stop-6"></div><div class="story__marker" id="stop-7"></div><div class="story__marker" id="stop-8"></div></div>
+</section>
+
+<!-- ============================================================ SERVICES -->
+<section class="section section--sand services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head section-head--split" data-reveal>
+      <h2 class="section-head__title" id="services-title">Five services, booked as one.</h2>
+      <p class="section-head__lead">Use the whole chain or only the legs you need. Either way you deal with one team and get one quote.</p>
+    </header>
+
+    <ol class="service-line" data-route>
+      <li class="service">
+        <p class="service__where">At your supplier</p>
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-box"/></svg>
+        <h3 class="service__title">Pickup</h3>
+        <p class="service__text">Collection from your supplier's premises, with a count check and a recorded handover.</p>
+      </li>
+      <li class="service">
+        <p class="service__where">At the Amicis hub</p>
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-warehouse"/></svg>
+        <h3 class="service__title">Warehousing</h3>
+        <p class="service__text">Receiving, storage, consolidation, export packing and labelling under the Amicis cover.</p>
+      </li>
+      <li class="service">
+        <p class="service__where">Between every stop</p>
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-truck"/></svg>
+        <h3 class="service__title">Transportation</h3>
+        <p class="service__text">Road legs between supplier, warehouse, port and door, as a full truck or a part load.</p>
+      </li>
+      <li class="service">
+        <p class="service__where">Across borders</p>
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-ship"/></svg>
+        <h3 class="service__title">International shipping</h3>
+        <p class="service__text">Sea, air and road freight booked and coordinated, with the export documents prepared.</p>
+      </li>
+      <li class="service">
+        <p class="service__where">At the recipient's door</p>
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-door"/></svg>
+        <h3 class="service__title">Delivery</h3>
+        <p class="service__text">The final leg to the door, finished with a signed handover and proof of delivery.</p>
+      </li>
+    </ol>
+    <p class="section-more" data-reveal><a class="more-link" href="./services.html">See every service, transport mode and route <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============================================================ WHY AMICIS -->
+<section class="section section--ink why" id="why" aria-labelledby="why-title">
+  <div class="container why__grid">
+    <h2 class="why__title" id="why-title" data-reveal>One team from the first message to the signed delivery.</h2>
+    <ul class="why__points" data-reveal-group>
+      <li class="point">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-person"/></svg>
+        <h3 class="point__title">One point of contact</h3>
+        <p>One person follows your shipment through every leg. You are never passed from desk to desk.</p>
+      </li>
+      <li class="point">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-route"/></svg>
+        <h3 class="point__title">Door to door, no gaps</h3>
+        <p>We start at your supplier's gate and stop at the recipient's door. Nothing in between is left for you to arrange.</p>
+      </li>
+      <li class="point">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-compass"/></svg>
+        <h3 class="point__title">Advice, not a sales pitch</h3>
+        <p>We weigh sea, air and road against your deadline and budget, and explain the trade-off in plain words.</p>
+      </li>
+      <li class="point">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-shield"/></svg>
+        <h3 class="point__title">Checked at every handover</h3>
+        <p>Goods are counted whenever they change hands, and you hear from us each time, including when something runs late.</p>
+      </li>
+    </ul>
+    <p class="section-more section-more--dark" data-reveal><a class="more-link" href="./about.html">More about how we work <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+</main>
+
+<!-- @include footer.html -->
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

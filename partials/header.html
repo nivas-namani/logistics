@@ -1,0 +1,37 @@
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============================================================ HEADER (shared: partials/header.html) -->
+<header class="site-header" id="header">
+  <div class="container site-header__inner">
+    <a class="brand" href="./index.html" aria-label="Amicis Logistics, home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0E1B26"/><path d="M9 22l7-13 7 13" fill="none" stroke="#F4F7F6" stroke-width="3" stroke-linejoin="round"/><circle cx="23" cy="22" r="2.6" fill="#5EEAD4"/></svg>
+      <span class="brand__name">Amicis<small>Logistics</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list" id="navList">
+        <li><a href="./index.html" data-nav>How it works</a></li>
+        <li><a href="./services.html" data-nav>Services</a></li>
+        <li><a href="./about.html" data-nav>About us</a></li>
+        <li><a href="./contact.html" data-nav>Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn--primary btn--sm site-header__cta" href="./contact.html#quote">Get a quote</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">
+      <span class="sr-only">Menu</span><i></i><i></i>
+    </button>
+  </div>
+</header>
+
+<!-- Safety net: opened straight from a folder, browsers block the separate script files
+     of the normal build, so nothing animates. If that happens, say how to open it instead.
+     (The dist-single/ files carry their scripts inside and never show this.) -->
+<script>
+  if (location.protocol === 'file:') setTimeout(function () {
+    if (document.documentElement.classList.contains('motion-ready')) return;
+    var n = document.createElement('p');
+    n.setAttribute('role', 'status');
+    n.style.cssText = 'position:fixed;z-index:999;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:640px;padding:14px 18px;border-radius:12px;background:#0E1B26;color:#F4F7F6;font:500 15px/1.5 Archivo,Arial,sans-serif;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)';
+    n.textContent = 'Animations are off because this page was opened as a file. Open the copy in the dist-single folder instead (it works by double-clicking), or run "npm run dev" and visit http://localhost:5173.';
+    document.body.appendChild(n);
+  }, 1500);
+</script>

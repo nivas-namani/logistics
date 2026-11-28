@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shipping guide: Amicis Logistics</title>
+<meta name="description" content="Not sure whether to ship by sea, air or road? Answer two questions for a suggestion, and read short answers to common shipping questions.">
+<meta name="theme-color" content="#0E1B26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1B26'/%3E%3Cpath d='M9 22l7-13 7 13' fill='none' stroke='%23F4F7F6' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='22' r='2.6' fill='%235EEAD4'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="./src/styles/index.css">
+</head>
+<body data-page="guide">
+<!-- @include icons.html -->
+<!-- @include header.html -->
+
+<main id="main">
+<div class="guide-progress" aria-hidden="true"><i></i></div>
+<section class="page-hero page-hero--compact" aria-labelledby="page-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><span aria-current="page">Shipping guide</span></li></ol></nav>
+    <h1 class="page-hero__title" id="page-title">Which way should it travel?</h1>
+    <p class="page-hero__lead">Answer two questions and we'll suggest sea, air or road. It's a starting point: your quote confirms the best option for your route.</p>
+  </div>
+</section>
+
+<section class="section chooser" aria-labelledby="chooser-title">
+  <div class="container chooser__grid">
+    <form class="chooser__form" id="chooser" aria-labelledby="chooser-title">
+      <h2 class="chooser__title" id="chooser-title">Two quick questions</h2>
+      <fieldset class="field seg chooser__q">
+        <legend class="field__label">How soon does it need to arrive?</legend>
+        <div class="seg__options">
+          <label class="seg__opt"><input type="radio" name="when" value="week"><span>This week</span></label>
+          <label class="seg__opt"><input type="radio" name="when" value="month" checked><span>Within a month</span></label>
+          <label class="seg__opt"><input type="radio" name="when" value="flex"><span>No rush</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field seg chooser__q">
+        <legend class="field__label">How big is the shipment?</legend>
+        <div class="seg__options">
+          <label class="seg__opt"><input type="radio" name="size" value="cartons" checked><span>A few cartons</span></label>
+          <label class="seg__opt"><input type="radio" name="size" value="pallets"><span>Pallets</span></label>
+          <label class="seg__opt"><input type="radio" name="size" value="container"><span>A full container</span></label>
+        </div>
+      </fieldset>
+      <p class="chooser__note">Crossing land borders only? Road is often the simplest option. Mention it in your quote request.</p>
+    </form>
+
+    <output class="advice" id="advice" for="chooser" aria-live="polite">
+      <span class="advice__eyebrow">Our suggestion</span>
+      <span class="advice__head"><svg class="advice__icon" aria-hidden="true"><use id="adviceIcon" href="#i-plane"/></svg><span class="advice__mode" id="adviceMode">Air freight</span></span>
+      <svg class="advice__map" viewBox="0 0 300 120" aria-hidden="true">
+        <path class="advice__route-shadow" id="routeShadow" d="M30 90 C 90 0, 210 0, 270 90"/>
+        <path class="advice__route" id="routePath" d="M30 90 C 90 0, 210 0, 270 90"/>
+        <g class="advice__pin"><circle cx="30" cy="90" r="7"/><text x="30" y="113" text-anchor="middle">Supplier</text></g>
+        <g class="advice__pin advice__pin--end"><circle cx="270" cy="90" r="7"/><text x="270" y="113" text-anchor="middle">Your door</text></g>
+        <g id="vehicle" class="advice__vehicle"><circle r="15"/><use id="vehicleIcon" href="#i-plane" x="-9" y="-9" width="18" height="18"/></g>
+      </svg>
+      <span class="advice__meters">
+        <span class="meter"><span class="meter__label">Speed <b id="speedText">Fastest</b></span><span class="meter__bar"><i id="speedBar"></i></span></span>
+        <span class="meter"><span class="meter__label">Cost per kilo <b id="costText">Highest</b></span><span class="meter__bar"><i id="costBar"></i></span></span>
+      </span>
+      <span class="advice__why" id="adviceWhy">A few cartons within a month travel well by air: quick, and the cost per kilo matters less at this size.</span>
+      <span class="advice__trade"><b>Trade-off</b> <span id="adviceTrade">The highest cost per kilo, but the shortest wait.</span></span>
+      <a class="btn btn--primary btn--lg advice__cta" id="adviceCta" href="./contact.html?mode=Air%20freight#quote">Get a quote for air freight</a>
+    </output>
+  </div>
+</section>
+
+<section class="section section--sand faq" aria-labelledby="faq-title">
+  <div class="container faq__grid">
+    <header class="section-head">
+      <h2 class="section-head__title" id="faq-title">Good to know.</h2>
+      <p class="section-head__lead">Short answers to the questions we hear most. Anything else, ask us when you request a quote.</p>
+    </header>
+    <ol class="faq__list">
+      <li class="faq__item">
+        <details class="faq__details">
+          <summary class="faq__q"><span>Do you handle customs paperwork?</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-back"/></svg></summary>
+          <div class="faq__a"><p>We prepare the export documents before departure and work through the import paperwork with you at the destination. When we quote, we explain which duties and taxes may apply to your shipment.</p></div>
+        </details>
+      </li>
+      <li class="faq__item">
+        <details class="faq__details">
+          <summary class="faq__q"><span>Can you collect from more than one supplier?</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-back"/></svg></summary>
+          <div class="faq__a"><p>Yes. We collect from each supplier and consolidate the goods at the Amicis warehouse, so they travel and arrive as one shipment.</p></div>
+        </details>
+      </li>
+      <li class="faq__item">
+        <details class="faq__details">
+          <summary class="faq__q"><span>What if I'm not sure which mode to choose?</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-back"/></svg></summary>
+          <div class="faq__a"><p>Choose <strong>Advise me</strong> in the quote form. We compare sea, air and road against your deadline and budget and explain the trade-off in plain words.</p></div>
+        </details>
+      </li>
+      <li class="faq__item">
+        <details class="faq__details">
+          <summary class="faq__q"><span>How will I know where my shipment is?</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-back"/></svg></summary>
+          <div class="faq__a"><p>Your named contact updates you at every handover: collection, arrival at the warehouse, departure, arrival at the destination and delivery.</p></div>
+        </details>
+      </li>
+      <li class="faq__item">
+        <details class="faq__details">
+          <summary class="faq__q"><span>Do you ship small quantities?</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-back"/></svg></summary>
+          <div class="faq__a"><p>Yes. Smaller shipments can travel in a shared container by sea, as loose cartons by air, or as a part load by road.</p></div>
+        </details>
+      </li>
+      <li class="faq__item">
+        <details class="faq__details">
+          <summary class="faq__q"><span>What do you need from me for a quote?</span><svg class="icon faq__icon" aria-hidden="true"><use href="#i-back"/></svg></summary>
+          <div class="faq__a"><p>The pickup and delivery locations, a short description of the cargo, and an approximate weight or number of cartons. Dates and any special handling help us prepare better options.</p></div>
+        </details>
+      </li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<!-- @include footer.html -->
+
+<script type="module" src="./src/main.js"></script>
+<!-- this page only: a trial of the Motion library (src/guide.js). Delete guide.html, src/guide.js and src/styles/guide.css to remove it. -->
+<script type="module" src="./src/guide.js"></script>
+</body>
+</html>

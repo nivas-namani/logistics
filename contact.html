@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a quote: Amicis Logistics</title>
+<meta name="description" content="Request a shipping quote from Amicis Logistics: share the route and the cargo, and we reply with options and a price.">
+<meta name="theme-color" content="#0E1B26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1B26'/%3E%3Cpath d='M9 22l7-13 7 13' fill='none' stroke='%23F4F7F6' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='22' r='2.6' fill='%235EEAD4'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="./src/styles/index.css">
+</head>
+<body data-page="contact">
+<!-- @include icons.html -->
+<!-- @include header.html -->
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav>
+    <h1 class="page-hero__title" id="page-title">Tell us what needs to move.</h1>
+    <p class="page-hero__lead">Three short steps: the route, the cargo and your details. A member of the Amicis team will reply with options and a price.</p>
+    <div class="page-hero__route" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+<!-- ============================================================ QUOTE + CONTACT -->
+<section class="section quote" id="quote" aria-label="Quote request">
+  <div class="container quote__grid">
+    <div class="quote__intro">
+
+      <ol class="next-steps" aria-label="What happens next">
+        <li><span>1</span>We read your request and check the route.</li>
+        <li><span>2</span>We reply with options and prices.</li>
+        <li><span>3</span>You choose, and we book the first pickup.</li>
+      </ol>
+
+      <aside class="contact" id="contact" aria-labelledby="contact-title">
+        <h3 class="contact__title" id="contact-title">Prefer to talk?</h3>
+        <ul class="contact__list" id="contactList">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><a id="mailLink" href="mailto:info@amicislogistics.com">info@amicislogistics.com</a></li>
+        </ul>
+      </aside>
+    </div>
+
+    <form class="qform" id="quoteForm" novalidate>
+      <div class="qform__progress" id="qProgress" hidden>
+        <p class="qform__step-label" id="qStepLabel" aria-live="polite">Step 1 of 3: Route</p>
+        <span class="qform__bar" aria-hidden="true"><i id="qBar"></i></span>
+      </div>
+
+      <fieldset class="qstep" data-step="1" data-name="Route">
+        <legend class="qstep__legend">Route</legend>
+        <div class="route-fields">
+          <div class="field">
+            <label class="field__label" for="q-from">Pickup city and country</label>
+            <input class="field__input" id="q-from" name="pickup" required autocomplete="off" placeholder="e.g. Tiruppur, India">
+            <p class="field__error" id="q-from-err">Enter where we should collect from.</p>
+          </div>
+          <button class="swap-btn" id="swapBtn" type="button" aria-label="Swap pickup and delivery" hidden><svg class="icon" aria-hidden="true"><use href="#i-swap"/></svg></button>
+          <div class="field">
+            <label class="field__label" for="q-to">Delivery city and country</label>
+            <input class="field__input" id="q-to" name="delivery" required autocomplete="off" placeholder="e.g. Dubai, UAE">
+            <p class="field__error" id="q-to-err">Enter where the goods should arrive.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="qstep" data-step="2" data-name="Cargo">
+        <legend class="qstep__legend">Cargo</legend>
+        <div class="field">
+          <label class="field__label" for="q-desc">What are you shipping?</label>
+          <input class="field__input" id="q-desc" name="description" required placeholder="e.g. Cotton binding tape, 40 cartons">
+          <p class="field__error" id="q-desc-err">Describe the cargo in a few words so we can prepare options.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="q-weight">Approximate weight in kg <span class="field__opt">(optional)</span></label>
+          <input class="field__input field__input--short" id="q-weight" name="weight" inputmode="decimal" placeholder="e.g. 850">
+          <p class="field__error" id="q-weight-err">Enter the weight as a number, for example 850.</p>
+        </div>
+        <fieldset class="field seg">
+          <legend class="field__label">How should it travel?</legend>
+          <div class="seg__options">
+            <label class="seg__opt"><input type="radio" name="mode" value="Advise me" checked><span>Advise me</span></label>
+            <label class="seg__opt"><input type="radio" name="mode" value="Sea freight"><span>Sea</span></label>
+            <label class="seg__opt"><input type="radio" name="mode" value="Air freight"><span>Air</span></label>
+            <label class="seg__opt"><input type="radio" name="mode" value="Road freight"><span>Road</span></label>
+          </div>
+        </fieldset>
+      </fieldset>
+
+      <fieldset class="qstep" data-step="3" data-name="Your details">
+        <legend class="qstep__legend">Your details</legend>
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="q-name">Your name</label>
+            <input class="field__input" id="q-name" name="name" required autocomplete="name">
+            <p class="field__error" id="q-name-err">Enter your name.</p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="q-email">Business email</label>
+            <input class="field__input" id="q-email" name="email" type="email" required autocomplete="email">
+            <p class="field__error" id="q-email-err">Enter an email address like name@company.com.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="q-phone">Phone or WhatsApp <span class="field__opt">(optional)</span></label>
+          <input class="field__input" id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+          <p class="field__error" id="q-phone-err">Enter the number with digits only, for example +971 50 123 4567.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="q-notes">Anything else we should know? <span class="field__opt">(optional)</span></label>
+          <textarea class="field__input" id="q-notes" name="notes" rows="3" placeholder="Pickup dates, packaging, special handling"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true"><label for="q-website">Leave this empty</label><input id="q-website" name="website" tabindex="-1" autocomplete="off"></div>
+      </fieldset>
+
+      <div class="qform__actions">
+        <button class="btn btn--secondary" type="button" id="qBack" hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>Back</button>
+        <button class="btn btn--primary" type="button" id="qNext" hidden>Next: cargo</button>
+        <button class="btn btn--primary" type="submit" id="qSubmit">Request my quote</button>
+      </div>
+      <p class="qform__privacy">We use these details only to reply to your request.</p>
+      <div class="result" id="qResult" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- @include footer.html -->
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

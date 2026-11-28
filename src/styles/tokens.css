@@ -1,0 +1,67 @@
+/* Design tokens — DESIGN.md §4 (Harbour Teal), §7 (type), §8 (space). Components use these only. */
+:root {
+  /* colour */
+  --ink: #0E1B26;
+  --ink-2: #16293A;
+  --deep: #123C52;
+  --teal: #0F766E;          /* CTA fill (white text 5.5:1) */
+  --teal-hover: #0B5E57;
+  --teal-ink: #115E59;      /* teal used as text on light grounds */
+  --teal-bright: #5EEAD4;   /* accent on dark grounds */
+  --teal-bright-hover: #99F6E4;
+  --ink-soft: #2D3C47;      /* secondary text inside light panels */
+  --placeholder: #74838C;   /* example text in fields (4.0:1 on white) */
+  --white: #F4F7F6;
+  --card: #FFFFFF;
+  --sand: #EFE7DA;
+  --mist: #E4ECEB;
+  --slate: #53636E;
+  --slate-dark: #A9B6BE;
+  --line: #D3DBDE;
+  --line-strong: #B7C3C8;
+  --line-on-dark: rgba(244, 247, 246, .16);
+  --field-border: #6B7B86;
+  --ok: #18734B;
+  --error: #B42318;
+
+  /* type */
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --fs-hero: clamp(56px, 8.4vw, 132px);
+  --fs-display-l: clamp(40px, 5vw, 76px);
+  --fs-display-m: clamp(28px, 3vw, 40px);
+  --fs-title: 22px;
+  --fs-lead: clamp(17px, 1.35vw, 20px);
+  --fs-body: 18px;
+  --fs-small: 15px;
+  --fs-dense: 16px;         /* compact component copy: services, modes, points */
+  --fs-display-s: 30px;     /* display titles in narrow columns */
+  --fs-micro: 13px;
+
+  /* space (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --pad: clamp(20px, 4.2vw, 64px);
+  --section-y: clamp(72px, 9vw, 128px);
+  --container: 1240px;
+  --header-h: 72px;
+  --control-h: 48px;        /* inputs, buttons, choices: one height */
+
+  /* shape */
+  --r: 14px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+  --shadow-float: 0 30px 60px -36px rgba(14, 27, 38, .45), 0 2px 6px rgba(14, 27, 38, .06);
+
+  /* motion: strong custom curves (the CSS keywords are too weak) */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);       /* entering, feedback */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);   /* things moving on screen */
+  --dur-press: 140ms;   /* press feedback */
+  --dur-fast: 160ms;    /* hover colour */
+  --dur: 220ms;         /* small state changes, menus */
+  --dur-exit: 150ms;    /* exits are faster than entrances */
+}
+@media (max-width: 767px) {
+  :root { --fs-body: 17px; --header-h: 64px; }
+}

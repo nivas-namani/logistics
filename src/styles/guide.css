@@ -1,0 +1,70 @@
+/* Shipping guide (Motion trial page only). Uses the shared tokens and components;
+   loaded by src/guide.js so the main pages never include it. */
+
+.guide-progress { position: fixed; z-index: 60; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; }
+.guide-progress i { display: block; height: 100%; background: var(--teal); transform: scaleX(0); transform-origin: left center; }
+
+.page-hero--compact { padding-bottom: clamp(28px, 3vw, 44px); }
+.page-hero--compact .page-hero__title { font-size: clamp(44px, 5.6vw, 88px); max-width: none; }
+.page-hero--compact .page-hero__lead { margin-top: var(--s-4); }
+.page-hero--compact + .chooser { padding-top: clamp(36px, 4vw, 56px); }
+
+.chooser__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.chooser__form { display: grid; gap: var(--s-6); }
+.chooser__title { font-family: var(--font-display); font-size: var(--fs-display-m); font-weight: 900; text-transform: uppercase; line-height: 1; }
+.chooser__q .seg__opt span { min-height: 52px; padding: 12px 20px; font-size: 16px; }
+.chooser__note { max-width: 46ch; font-size: var(--fs-small); color: var(--slate); }
+
+.advice {
+  position: sticky; top: calc(var(--header-h) + 24px);
+  display: grid; gap: var(--s-4); padding: clamp(24px, 3.5vw, 40px);
+  border-radius: var(--r); background: var(--ink); color: var(--white);
+  box-shadow: 0 30px 60px -36px rgba(14, 27, 38, .7);
+  will-change: transform, opacity, filter;
+}
+.advice__eyebrow { font-size: 14px; font-weight: 600; color: var(--teal-bright); }
+.advice__head { display: flex; align-items: center; gap: var(--s-4); }
+.advice__icon { width: 56px; height: 56px; flex: none; padding: 12px; border-radius: 16px; background: var(--ink-2); color: var(--teal-bright);
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.advice__mode { font-family: var(--font-display); font-size: clamp(36px, 4vw, 56px); font-weight: 900; text-transform: uppercase; line-height: .95; }
+.advice__why { font-size: var(--fs-lead); line-height: 1.55; color: rgba(244, 247, 246, .86); max-width: 44ch; }
+.advice__trade { padding-top: var(--s-4); border-top: 1px solid var(--line-on-dark); font-size: var(--fs-small); color: var(--slate-dark); }
+.advice__trade b { color: var(--white); font-weight: 600; margin-right: 4px; }
+.advice__cta { justify-self: start; margin-top: var(--s-2); background: var(--teal-bright); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .advice__cta:hover { background: var(--teal-bright-hover); } }
+
+.faq__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.faq__list { display: grid; border-top: 2px solid var(--ink); }
+.faq__item { border-bottom: 1px solid var(--line-strong); }
+.faq__q {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); min-height: 64px; padding: var(--s-4) 0;
+  font-size: 19px; font-weight: 600; cursor: pointer; list-style: none; border-radius: 6px;
+}
+.faq__q::-webkit-details-marker { display: none; }
+.faq__icon { width: 20px; height: 20px; flex: none; color: var(--teal-ink); transform: rotate(0deg); }
+.faq__details[open] .faq__icon { transform: rotate(-90deg); }
+.faq__a { overflow: hidden; }
+.faq__a p { padding: 0 0 var(--s-5); max-width: 62ch; color: var(--ink-soft); }
+@media (hover: hover) and (pointer: fine) { .faq__q:hover { color: var(--teal-ink); } }
+
+@media (max-width: 899px) {
+  .chooser__grid, .faq__grid { grid-template-columns: 1fr; }
+  .advice { position: static; }
+}
+
+/* route preview: the suggested vehicle travels from the supplier to the door */
+.advice__map { width: 100%; height: auto; margin: 4px 0 -4px; overflow: visible; }
+.advice__route-shadow { fill: none; stroke: rgba(244, 247, 246, .12); stroke-width: 6; stroke-linecap: round; }
+.advice__route { fill: none; stroke: var(--teal-bright); stroke-width: 2.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+.advice__pin circle { fill: var(--ink); stroke: var(--teal-bright); stroke-width: 3; }
+.advice__pin--end circle { fill: var(--teal-bright); }
+.advice__pin text { font: 500 11px var(--font-body); fill: var(--slate-dark); }
+.advice__vehicle circle { fill: var(--teal-bright); filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35)); }
+.advice__vehicle use { color: var(--ink); fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+.advice__meters { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5); }
+.meter { display: grid; gap: 8px; }
+.meter__label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--slate-dark); }
+.meter__label b { color: var(--white); font-weight: 600; }
+.meter__bar { display: block; height: 6px; border-radius: 3px; background: rgba(244, 247, 246, .14); overflow: hidden; }
+.meter__bar i { display: block; height: 100%; border-radius: inherit; background: var(--teal-bright); transform: scaleX(.5); transform-origin: left center; }

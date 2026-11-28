@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services: Amicis Logistics</title>
+<meta name="description" content="Pickup, warehousing, transportation, international shipping by sea, air or road, and delivery to the door.">
+<meta name="theme-color" content="#0E1B26">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1B26'/%3E%3Cpath d='M9 22l7-13 7 13' fill='none' stroke='%23F4F7F6' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='22' r='2.6' fill='%235EEAD4'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="./src/styles/index.css">
+</head>
+<body data-page="services">
+<!-- @include icons.html -->
+<!-- @include header.html -->
+
+<main id="main">
+<section class="page-hero" aria-labelledby="page-title">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./index.html">Home</a></li><li><span aria-current="page">Services</span></li></ol></nav>
+    <h1 class="page-hero__title" id="page-title">Five services, booked as one.</h1>
+    <p class="page-hero__lead">Use the whole chain or only the legs you need. Either way you deal with one team, get one quote and hear from us at every handover.</p>
+    <div class="page-hero__route" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+<section class="section services-detail" aria-labelledby="svc-title">
+  <div class="container">
+    <h2 class="sr-only" id="svc-title">Our services</h2>
+    <ol class="svc-list">
+      <li class="svc" id="pickup" data-reveal>
+        <div class="svc__head"><span class="svc__num">01</span><svg class="icon icon--lg" aria-hidden="true"><use href="#i-box"/></svg></div>
+        <div class="svc__main"><p class="svc__where">At your supplier</p><h3 class="svc__title">Pickup</h3><p class="svc__text">Collection from your supplier's premises. Our courier checks the count against your booking and records the handover before anything leaves the gate.</p></div>
+        <ul class="ticks svc__list"><li>Scheduled pickup at the supplier</li><li>Count and condition check</li><li>Handover record shared with you</li></ul>
+      </li>
+      <li class="svc" id="warehousing" data-reveal>
+        <div class="svc__head"><span class="svc__num">02</span><svg class="icon icon--lg" aria-hidden="true"><use href="#i-warehouse"/></svg></div>
+        <div class="svc__main"><p class="svc__where">At the Amicis warehouse</p><h3 class="svc__title">Warehousing</h3><p class="svc__text">Short-term storage and preparation, so your goods leave packed, labelled and consolidated for the next leg.</p></div>
+        <ul class="ticks svc__list"><li>Receiving and storage</li><li>Consolidating several suppliers' goods</li><li>Export packing and labelling under the Amicis cover</li></ul>
+      </li>
+      <li class="svc" id="transportation" data-reveal>
+        <div class="svc__head"><span class="svc__num">03</span><svg class="icon icon--lg" aria-hidden="true"><use href="#i-truck"/></svg></div>
+        <div class="svc__main"><p class="svc__where">Between every stop</p><h3 class="svc__title">Transportation</h3><p class="svc__text">Road legs between the supplier, the warehouse, the port and the door, booked and coordinated by the same team.</p></div>
+        <ul class="ticks svc__list"><li>Full truck or part load</li><li>Pickup and delivery runs</li><li>Cross-border road freight</li></ul>
+      </li>
+      <li class="svc" id="shipping" data-reveal>
+        <div class="svc__head"><span class="svc__num">04</span><svg class="icon icon--lg" aria-hidden="true"><use href="#i-ship"/></svg></div>
+        <div class="svc__main"><p class="svc__where">Across borders</p><h3 class="svc__title">International shipping</h3><p class="svc__text">Sea, air and road freight across borders, with the export documents prepared before departure.</p></div>
+        <ul class="ticks svc__list"><li>Full or shared containers by sea</li><li>Air freight for urgent cargo</li><li>Export documents prepared</li></ul>
+      </li>
+      <li class="svc" id="delivery" data-reveal>
+        <div class="svc__head"><span class="svc__num">05</span><svg class="icon icon--lg" aria-hidden="true"><use href="#i-door-check"/></svg></div>
+        <div class="svc__main"><p class="svc__where">At the recipient's door</p><h3 class="svc__title">Delivery</h3><p class="svc__text">The final leg to the recipient's door, finished with a signed handover.</p></div>
+        <ul class="ticks svc__list"><li>Collection at the destination port or airport</li><li>Import paperwork, worked through with you</li><li>Signed proof of delivery</li></ul>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- ============================================================ TRANSPORT MODES -->
+<section class="section modes" id="modes" aria-labelledby="modes-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <h2 class="section-head__title" id="modes-title">Sea, air or road. We'll tell you which.</h2>
+      <p class="section-head__lead">Each mode trades speed against cost. Give us your deadline and budget and we'll recommend the one that fits, or a mix of them.</p>
+    </header>
+
+    <div class="modes__grid" data-reveal-group>
+      <article class="mode" aria-labelledby="mode-sea">
+        <header class="mode__head">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-ship"/></svg>
+          <h3 class="mode__title" id="mode-sea">Sea freight</h3>
+          <p class="mode__tagline">The economical choice for heavy, bulky or regular stock.</p>
+        </header>
+        <dl class="mode__specs">
+          <div><dt>Speed</dt><dd>The slowest. Plan in weeks.</dd></div>
+          <div><dt>Cost</dt><dd>The lowest per kilo.</dd></div>
+          <div><dt>Best for</dt><dd>Heavy or bulky goods, full production runs, stock that isn't urgent.</dd></div>
+          <div><dt>Load options</dt><dd>A full container to yourself, or space in a shared one.</dd></div>
+          <div><dt>We handle</dt><dd>Container booking, export documents and port handling at both ends.</dd></div>
+        </dl>
+      </article>
+      <article class="mode" aria-labelledby="mode-air">
+        <header class="mode__head">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-plane"/></svg>
+          <h3 class="mode__title" id="mode-air">Air freight</h3>
+          <p class="mode__tagline">The fast choice when the deadline matters more than the rate.</p>
+        </header>
+        <dl class="mode__specs">
+          <div><dt>Speed</dt><dd>The fastest. Plan in days.</dd></div>
+          <div><dt>Cost</dt><dd>The highest per kilo.</dd></div>
+          <div><dt>Best for</dt><dd>Urgent orders, samples, and light or high-value goods.</dd></div>
+          <div><dt>Load options</dt><dd>Loose cartons or palletised cargo.</dd></div>
+          <div><dt>We handle</dt><dd>Airline booking, export documents, and airport collection and delivery.</dd></div>
+        </dl>
+      </article>
+      <article class="mode" aria-labelledby="mode-road">
+        <header class="mode__head">
+          <svg class="icon icon--lg" aria-hidden="true"><use href="#i-truck"/></svg>
+          <h3 class="mode__title" id="mode-road">Road freight</h3>
+          <p class="mode__tagline">The flexible choice for land routes and for the first and last leg.</p>
+        </header>
+        <dl class="mode__specs">
+          <div><dt>Speed</dt><dd>Days, depending on distance and border crossings.</dd></div>
+          <div><dt>Cost</dt><dd>In between, and good value for part loads.</dd></div>
+          <div><dt>Best for</dt><dd>Regional cross-border routes, pickups and final delivery.</dd></div>
+          <div><dt>Load options</dt><dd>A full truck, or part of one.</dd></div>
+          <div><dt>We handle</dt><dd>Truck booking, border paperwork and door-to-door scheduling.</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <p class="modes__note">Not sure which to pick? <a class="link" href="./guide.html">Try the two-question shipping guide</a>, or choose <strong>Advise me</strong> in the quote form and we'll compare them for you.</p>
+  </div>
+</section>
+
+<!-- ============================================================ COVERAGE -->
+<section class="section section--mist coverage" id="coverage" aria-labelledby="coverage-title">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <h2 class="section-head__title" id="coverage-title">Built for routes that cross borders.</h2>
+      <p class="section-head__lead">Wherever your supplier is and wherever the goods need to land, every international shipment has the same three stages. This is what we take care of at each one.</p>
+    </header>
+
+    <ol class="cov-stages" data-route style="--seg: 320ms">
+      <li class="cov-stage">
+        <h3 class="cov-stage__title">At origin</h3>
+        <ul class="ticks">
+          <li>Pickup from your supplier</li>
+          <li>Count and condition check</li>
+          <li>Export packing and labelling</li>
+          <li>Export documents prepared</li>
+        </ul>
+      </li>
+      <li class="cov-stage">
+        <h3 class="cov-stage__title">In transit</h3>
+        <ul class="ticks">
+          <li>Sea freight in full or shared containers</li>
+          <li>Air freight for urgent cargo</li>
+          <li>Road freight across land borders</li>
+          <li>An update at every handover</li>
+        </ul>
+      </li>
+      <li class="cov-stage">
+        <h3 class="cov-stage__title">At destination</h3>
+        <ul class="ticks">
+          <li>Collection at the port or airport</li>
+          <li>Import paperwork, worked through with you</li>
+          <li>Delivery to the recipient's door</li>
+          <li>Signed proof of delivery</li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="coverage__ask" data-reveal>
+      <p>Have a route in mind? Tell us where the goods start and where they need to arrive, and we'll confirm how we cover it.</p>
+      <a class="btn btn--primary" href="./contact.html#quote">Ask about your route</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- @include footer.html -->
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

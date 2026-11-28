@@ -1,0 +1,63 @@
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;   /* no rubber-band bounce fighting the journey glide */
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;   /* we draw our own :active feedback */
+  background: var(--white);
+  color: var(--ink);
+  font: 400 var(--fs-body)/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+p { margin: 0; text-wrap: pretty; }   /* no single-word last lines */
+ul, ol { margin: 0; padding: 0; list-style: none; }
+figure { margin: 0; }
+
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: .92;
+  letter-spacing: .005em;
+}
+h3 { font-size: var(--fs-title); font-weight: 600; line-height: 1.3; }
+
+/* focus: ink ring with a light gap on light grounds, bright teal on dark */
+/* (no border-radius here: it would square off pill buttons on keyboard focus; outlines follow the element's own radius) */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.section--ink :focus-visible, .site-footer :focus-visible { outline-color: var(--teal-bright); }
+
+::selection { background: var(--teal-bright); color: var(--ink); }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; left: 12px; top: -80px; z-index: 100;
+  padding: 12px 16px; border-radius: var(--r-sm);
+  background: var(--ink); color: var(--white); font-weight: 600; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--pad)); margin-inline: auto; padding-inline: var(--pad); }
+
+/* Reduced motion = no movement, not no feedback: colour and opacity changes stay,
+   anything that moves or scales is switched off (see the transform overrides in components/sections). */
+@media (prefers-reduced-motion: reduce) {
+  /* animations are opted in per element in motion.css, each with a reduced variant */
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

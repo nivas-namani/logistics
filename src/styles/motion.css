@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Motion — every rule here is an enhancement.
+
+   - No JavaScript, or no scroll-timeline support: the page is complete and still.
+   - prefers-reduced-motion: nothing moves; opacity fades stay where they help.
+   - Only transform and opacity are animated (compositor-only, no layout).
+
+   The story's page slides and parcel flight live in src/journey/story.js.
+   Easing here: --ease-out for things arriving, linear for lines drawing at constant speed.
+   ========================================================================== */
+
+/* ---------- 1. The intro page: its lines rise in once on load, the parcel is set down ---------- */
+@keyframes rise   { from { opacity: 0; transform: translateY(18px); } }
+@keyframes settle { from { opacity: 0; transform: translateY(-24px); } }
+@keyframes fade   { from { opacity: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .card--intro .card__text > * { animation: rise 760ms var(--ease-out) both; }
+  .card--intro .card__text > :nth-child(2) { animation-delay: 70ms; }
+  .card--intro .card__text > :nth-child(3) { animation-delay: 140ms; }
+  .card--intro .card__art, .parcel__svg { animation: settle 900ms var(--ease-out) 160ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card--intro .card__text > *, .card--intro .card__art, .parcel__svg { animation: fade 400ms ease both; }
+}
+
+/* ---------- 2. Entrances: section heads, step text, grouped columns ----------
+   Once only; html.motion-ready is set by JS so nothing is hidden without it. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-reveal],
+  .motion-ready [data-reveal-group] > * {
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .motion-ready [data-reveal]:not(.is-in),
+  .motion-ready [data-reveal-group]:not(.is-in) > * { opacity: 0; transform: translateY(16px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready [data-reveal],
+  .motion-ready [data-reveal-group] > * { transition: opacity 400ms ease; }
+  .motion-ready [data-reveal]:not(.is-in),
+  .motion-ready [data-reveal-group]:not(.is-in) > * { opacity: 0; }
+}
+
+/* ---------- 3. Route lines draw themselves ----------
+   Each segment draws at constant speed (linear), one after another, so the line
+   reads as one continuous stroke; a stop's dot and text appear as the line reaches it. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready [data-route] > li { --at: calc(var(--route-delay, 0ms) + var(--i, 0) * var(--seg, 220ms)); }
+  .motion-ready [data-route] > li::after {
+    transition: transform var(--seg, 220ms) linear var(--at);
+  }
+  .motion-ready [data-route] > li::before {
+    transition: opacity 280ms var(--ease-out) var(--at), transform 280ms var(--ease-out) var(--at), background-color var(--dur-fast) ease;
+  }
+  .motion-ready [data-route] > li > * {
+    transition: opacity 500ms var(--ease-out) calc(var(--at) + 60ms), transform 500ms var(--ease-out) calc(var(--at) + 60ms), color var(--dur-fast) ease;
+  }
+  .motion-ready [data-route]:not(.is-in) > li::after  { transform: scaleX(0); }
+  .motion-ready [data-route]:not(.is-in) > li::before { opacity: 0; transform: scale(.6); }
+  .motion-ready [data-route]:not(.is-in) > li > *     { opacity: 0; transform: translateY(10px); }
+}
+
+/* ---------- 4. Moving between pages (cross-document View Transitions) ----------
+   The header stays put; the old page lifts away quickly, the new one rises in.
+   Browsers without support simply load the page. */
+@view-transition { navigation: auto; }
+.site-header { view-transition-name: site-header; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-14px); } }
+@keyframes vt-in  { from { opacity: 0; transform: translateY(22px); } }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: vt-out 200ms var(--ease-out) both; }
+  ::view-transition-new(root) { animation: vt-in 460ms var(--ease-out) 60ms both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+}
+
+/* ---------- 5. Inner page hero: the title is unmasked line by line, the route draws ---------- */
+@keyframes unmask { from { clip-path: inset(0 0 100% 0); transform: translateY(28px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes draw-x { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .crumbs { animation: fade 500ms ease both; }
+  .page-hero__title { animation: unmask 900ms var(--ease-out) 80ms both; }
+  .page-hero__lead { animation: rise 760ms var(--ease-out) 240ms both; }
+  .page-hero__route::before { animation: draw-x 1100ms var(--ease-in-out) 380ms both; }
+  .page-hero__route i { animation: pop 320ms var(--ease-out) both; }
+  .page-hero__route i:nth-child(1) { animation-delay: 380ms; }
+  .page-hero__route i:nth-child(2) { animation-delay: 930ms; }
+  .page-hero__route i:nth-child(3) { animation-delay: 1460ms; }
+}
+@keyframes pop { from { opacity: 0; transform: scale(.6); } }
+
+/* ---------- 6. Intro scroll cue: a light runs down the track, then rests ---------- */
+@keyframes cue { 0% { transform: translateY(-14px); } 60%, 100% { transform: translateY(36px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .card.is-active .scroll-cue__track i { animation: cue 1.9s cubic-bezier(.65, 0, .35, 1) 900ms infinite; }
+}
